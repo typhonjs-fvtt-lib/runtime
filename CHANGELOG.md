@@ -1,6 +1,9 @@
 # Changelog
 ## Release 0.3.0 (major)
 - Foundry v13+ / Theme v2 support.
+- Types improvements.
+- Additional exported libraries.
+- Overall refinement / streamlining.
 - Note: does not support Foundry versions before v13.
 
 ## Release 0.2.0 (major)
