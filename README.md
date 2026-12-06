@@ -57,5 +57,4 @@ all demo repos.
 ## Roadmap:
 The following roadmap contains a high level overview of aspects that will be added to the TRL.
 
-- Complete native Svelte drag and drop support with support for reactive embedded collections.
-- Continue to add relevant core components useful in standard Foundry UI development.
+- Svelte 5 transition is next!
