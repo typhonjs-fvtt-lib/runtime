@@ -77,6 +77,9 @@ export const externalPathsNPM = {
    '@typhonjs-fvtt/runtime/util/i18n': '@typhonjs-fvtt/runtime/util/i18n',
    '@typhonjs-fvtt/runtime/util/path': '@typhonjs-fvtt/runtime/util/path',
 
+   // Special handling for intermediate FVTT predicate implementation.
+   '@typhonjs-fvtt/types-fvtt-shim/predicate': '@typhonjs-fvtt/runtime/types/fvtt-shim/predicate',
+
    // Exclude as external, but do not translate module references.
    'svelte': 'svelte',
    'svelte/animate': 'svelte/animate',

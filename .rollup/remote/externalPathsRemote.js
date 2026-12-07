@@ -117,6 +117,7 @@ export const externalPathsRemote = {
    '#runtime/svelte/store/writable-derived': '/modules/typhonjs/remote/svelte/store/writable-derived.js',
    '#runtime/svelte/transition': '/modules/typhonjs/remote/svelte/transition.js',
    '#runtime/svelte/util': '/modules/typhonjs/remote/svelte/util.js',
+   '#runtime/types/fvtt-shim/predicate': '/modules/typhonjs/remote/types/fvtt-shim/predicate.js',
    '#runtime/util': '/modules/typhonjs/remote/util.js',
    '#runtime/util/a11y': '/modules/typhonjs/remote/util/a11y.js',
    '#runtime/util/animate': '/modules/typhonjs/remote/util/animate.js',

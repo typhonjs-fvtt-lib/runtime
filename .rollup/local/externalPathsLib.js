@@ -75,6 +75,9 @@ export const externalPathsLib = {
    '@typhonjs-fvtt/runtime/util/i18n': '/modules/typhonjs/remote/util/i18n.js',
    '@typhonjs-fvtt/runtime/util/path': '/modules/typhonjs/remote/util/path.js',
 
+   // Special handling for intermediate FVTT predicate implementation.
+   '@typhonjs-fvtt/types-fvtt-shim/predicate': '/modules/typhonjs/remote/types/fvtt-shim/predicate.js',
+
    'svelte': '/modules/typhonjs/remote/svelte/index.js',
    'svelte/animate': '/modules/typhonjs/remote/svelte/animate.js',
    'svelte/easing': '/modules/typhonjs/remote/svelte/easing.js',

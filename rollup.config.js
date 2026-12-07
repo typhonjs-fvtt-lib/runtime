@@ -310,6 +310,10 @@ for (const typeFile of typeFiles)
    fs.writeFileSync(typeFile, fileData.replaceAll('@typhonjs-svelte/runtime-base/', '@typhonjs-fvtt/runtime/'));
 }
 
+// Copy predicate shim to remote.
+
+fs.copySync('./_dist/types/fvtt-shim/predicate/index.js', './remote/types/fvtt-shim/predicate.js');
+
 // -------------------------------------------------------------------------------------------------------------------
 
 // We use rollup as per normal to generate the library bundles.
