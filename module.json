@@ -16,7 +16,7 @@
   "version": "0.3.0",
   "compatibility": {
     "minimum": "13",
-    "verified": "13"
+    "verified": "14"
   },
   "scripts": [],
   "styles": [
