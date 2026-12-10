@@ -6,9 +6,7 @@ import { rollup }          from 'rollup';
 import upath               from 'upath';
 
 import {
-   createRuntimeLibConfig,
    createRuntimeNPMConfig,
-   createSvelteLibConfig,
    createSvelteNPMConfig } from './.rollup/local/index.js';
 
 import { externalPathsRemote }   from './.rollup/remote/externalPathsRemote.js';
@@ -18,65 +16,6 @@ const sourcemap = true;
 
 // Bundle all top level external package exports.
 const dtsPluginOptions = { bundlePackageExports: true };
-
-const s_MODULES_UTIL_FVTT_PATCH_LIB = [
-   {
-      input: '.build/svelte/action/dom/tooltip/index.js',
-      external: [/^@typhonjs-fvtt/, /^svelte/],
-      plugins: [
-         resolve({ browser: true })
-      ],
-      output: {
-         file: 'remote/svelte/action/dom/tooltip.js',
-         paths: externalPathsRemote,
-         format: 'es',
-         generatedCode: { constBindings: true },
-         sourcemap
-      }
-   },
-   {
-      input: '.build/util/dom/theme/index.js',
-      external: [/^@typhonjs-fvtt/, /^svelte/],
-      plugins: [
-         resolve({ browser: true })
-      ],
-      output: {
-         file: 'remote/util/dom/theme.js',
-         paths: externalPathsRemote,
-         format: 'es',
-         generatedCode: { constBindings: true },
-         sourcemap
-      }
-   },
-   {
-      input: '.build/util/i18n/index.js',
-      external: [/^@typhonjs-fvtt/, /^svelte/],
-      plugins: [
-         resolve({ browser: true })
-      ],
-      output: {
-         file: 'remote/util/i18n.js',
-         paths: externalPathsRemote,
-         format: 'es',
-         generatedCode: { constBindings: true },
-         sourcemap
-      }
-   },
-   {
-      input: '.build/util/path/index.js',
-      external: [/^@typhonjs-fvtt/, /^svelte/],
-      plugins: [
-         resolve({ browser: true })
-      ],
-      output: {
-         file: 'remote/util/path.js',
-         paths: externalPathsRemote,
-         format: 'es',
-         generatedCode: { constBindings: true },
-         sourcemap
-      }
-   }
-];
 
 const s_MODULES_UTIL_FVTT_PATCH_NPM = [
    {
@@ -308,20 +247,4 @@ for (const typeFile of typeFiles)
    fileData = fileData.replaceAll(/(?<!\{@link\s*)#runtime\//g, '@typhonjs-fvtt/runtime/');
 
    fs.writeFileSync(typeFile, fileData.replaceAll('@typhonjs-svelte/runtime-base/', '@typhonjs-fvtt/runtime/'));
-}
-
-// Copy predicate shim to remote.
-
-fs.copySync('./_dist/types/fvtt-shim/predicate/index.js', './remote/types/fvtt-shim/predicate.js');
-
-// -------------------------------------------------------------------------------------------------------------------
-
-// We use rollup as per normal to generate the library bundles.
-export default () =>
-{
-   return [
-      ...createRuntimeLibConfig({ sourcemap }),
-      ...createSvelteLibConfig({ sourcemap }),
-      ...s_MODULES_UTIL_FVTT_PATCH_LIB
-   ];
 }

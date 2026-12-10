@@ -316,16 +316,18 @@
     "./_dist/svelte/component/application/index.js"
   ],
   "devDependencies": {
+    "@typhonjs-fvtt/svelte": "github:typhonjs-fvtt-lib/svelte#0.3.0",
+    "@typhonjs-svelte/runtime-base": "github:typhonjs-svelte/runtime-base#0.3.0",
+
     "@rollup/plugin-alias": "^6.0.1",
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-replace": "^6.0.3",
     "@rollup/plugin-typescript": "^12.3.1",
     "@rollup/plugin-virtual": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@typhonjs-build-test/esm-d-ts": "^0.4.1",
-    "@typhonjs-fvtt/svelte": "github:typhonjs-fvtt-lib/svelte#0.3.0",
     "@typhonjs-fvtt/types-fvtt-shim": "github:typhonjs-fvtt-lib/types-fvtt-shim",
-    "@typhonjs-svelte/runtime-base": "github:typhonjs-svelte/runtime-base#0.3.0",
     "@typhonjs-utils/file-util": "^0.3.0",
     "fs-extra": "^11.4.1",
     "magic-string": "^1.4.5",
@@ -337,21 +339,21 @@
     "upath": "^3.0.8"
   },
   "peerDependencies": {
-    "@sveltejs/vite-plugin-svelte": ">=3.x.x <4",
+    "@sveltejs/vite-plugin-svelte": ">=7.x.x",
     "autoprefixer": ">=10",
     "cssnano": ">=9",
     "postcss": ">=8",
     "postcss-preset-env": ">=11",
     "sass": ">=1",
-    "svelte": ">=4.x.x <5",
+    "svelte": ">=4.x.x <6",
     "svelte-preprocess": ">=6",
-    "vite": ">=5"
+    "vite": ">=8"
   },
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "build": "rollup --config",
+    "build": "node rollupAll.js",
     "prepublishOnly": "npm run build"
   },
   "homepage": "https://github.com/typhonjs-fvtt-lib/runtime#readme",
